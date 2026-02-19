@@ -155,12 +155,12 @@ def get_latency(snippet): # snippet is
 # 3. Function to calculate the the AUC of the EMG response for each channel
 def get_auc(snippet):
     # Define the time window for AUC calculation (1.5 ms to 15 ms)
-    window = snippet[(snippet['time_ms'] >= 1.5) & (snippet['time_ms'] <= 15)]
+    window = snippet[(snippet['time_ms'] >= 5) & (snippet['time_ms'] <= 9)]
     # Check if we actually have data in the window
     if window.empty:
         return np.nan
     # Calculate AUC using the trapezoidal rule
-    return np.trapz(window['emg_value'].abs(), window['time_ms'])
+    return np.trapz(window['emg_value'].abs(), dx=1/24414.0625)
 
 # 4. Function to calculate the Root Mean Square (RMS) of the EMG response for each channel
 def get_rms(snippet):
@@ -221,7 +221,6 @@ def get_summary_metrics(df):
     # This removes 'ua', converts to integer, and sorts the table
     summary_df['amp_numeric'] = summary_df['amplitude'].str.replace('ua', '').astype(int)
     summary_df = summary_df.sort_values(['muscle', 'amp_numeric']).reset_index(drop=True)
-
     return summary_df
 
 
@@ -250,6 +249,8 @@ def plot_summary(df, animal_id, folder_path):
 
             plt.errorbar(muscle_data['amp_numeric'], muscle_data[(metric, 'mean')], 
                          yerr=muscle_data[(metric, 'sem')], fmt='none',color=current_color, capsize=5, elinewidth=1, alpha=0.7)
+        
+
         
         plt.title(f'{metric} by Amplitude for Animal {animal_id}')
         plt.xlabel('Stimulation Amplitude (ua)')
