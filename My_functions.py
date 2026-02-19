@@ -256,11 +256,11 @@ def plot_summary(df, animal_id, folder_path):
         plt.ylabel(metric.replace('_', ' ').title())
         plt.legend(title='Muscle')
         plt.grid(True, alpha=0.3)
-        """
+        
         # Save the plot to the specified folder
         file_name = f'{animal_id}_{metric}.png'
         plt.savefig(save_path / file_name, dpi=300, bbox_inches='tight') 
-        """
+        
         plt.show()
         plt.close()
     print(f"Plots saved to {save_path}")
